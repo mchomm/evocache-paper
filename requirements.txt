@@ -1,0 +1,9 @@
+# Vortex environment, Python 3.11. Install PyTorch and FlashAttention as described in REPRODUCTION.md.
+numpy==1.26.4
+biopython==1.86
+huggingface-hub==0.34.4
+PyYAML==6.0.3
+einops==0.8.1
+packaging==25.0
+rich==14.1.0
+tqdm>=4.66

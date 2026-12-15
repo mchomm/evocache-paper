@@ -1,0 +1,10 @@
+{
+  "EvSpark": {
+    "url": "https://github.com/dhnihaoya/EvSpark.git",
+    "commit": "0ebc7d4766e04f03ab3d534c1657b310df04bf2c"
+  },
+  "bionemo-recipes": {
+    "url": "https://github.com/NVIDIA-BioNeMo/bionemo-recipes.git",
+    "commit": "107d3730559318c4f20732ad75968c40c457977c"
+  }
+}

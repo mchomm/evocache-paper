@@ -1,0 +1,100 @@
+{
+  "model": {
+    "checkpoint": "models/evo2_7b/evo2_7b.pt",
+    "sha256": "c66645929dc1b9c631f5be656da8726f38946315dc9167000a615dd626fcecf4",
+    "nemo_model_size": "7b_arc_longcontext",
+    "source_config": "config/evo2-7b-1m.yml",
+    "mapping_source": "external/bionemo-recipes/recipes/evo2_megatron/src/bionemo/evo2/utils/checkpoint/vortex_to_mbridge.py",
+    "mapping_source_sha256": "b65b2dfc82799dd2bc29b5354162933d6a4f34e7bc84369c660147f83cd3f97d"
+  },
+  "execution": {
+    "repeats": 1,
+    "batch_size": 4,
+    "seed": 42,
+    "near_zero_effect_threshold": 1e-05,
+    "chunk_size": 4096,
+    "initial_prefill_tokens": 1024,
+    "checkpoint_spacing": 1024,
+    "calibration_repeats": 2,
+    "memory_margin_bytes": 2147483648,
+    "max_checkpoint_bytes": 536870912,
+    "methods": [
+      "vortex",
+      "vortex_fp32",
+      "fixed",
+      "adaptive",
+      "scheduled",
+      "nvidia",
+      "flash_bf16_bulk",
+      "flash_native_bulk",
+      "flash_native_pool40_bulk",
+      "flash_prefix_cached",
+      "flash_prefix_recompute"
+    ],
+    "warmup_full_workload": false,
+    "prefix_planner": {
+      "minimum_prefix": 128,
+      "alignment": 128,
+      "max_checkpoint_bytes": 536870912,
+      "kv_bytes_per_token": 81920,
+      "fixed_state_bytes": 33554432,
+      "snapshot_penalty_tokens": 1024,
+      "restore_penalty_tokens": 128,
+      "underfill_weight": 0.25
+    },
+    "prefix_schedule": {
+      "total_allocated_budget_bytes": 34359738368,
+      "memory_margin_bytes": 2147483648,
+      "selection_margin_fraction": 0.03,
+      "calibration_repeats": 2
+    },
+    "warmup_max_sequences": 32,
+    "flash_warmup_max_sequences": 193,
+    "uncapped_grid": true,
+    "check_admission": true
+  },
+  "flash_phases": {
+    "flash_bf16": {
+      "mode": "bf16",
+      "methods": [
+        "flash_bf16_bulk"
+      ]
+    },
+    "flash_native": {
+      "mode": "native",
+      "methods": [
+        "flash_native_bulk"
+      ]
+    },
+    "flash_native_pool40": {
+      "mode": "native",
+      "methods": [
+        "flash_native_pool40_bulk",
+        "flash_prefix_cached",
+        "flash_prefix_recompute"
+      ],
+      "engine_overrides": {
+        "gpu_memory_utilization": 0.4,
+        "enable_chunked_prefill": true
+      },
+      "prefix_scoring": [
+        "flash_prefix_cached",
+        "flash_prefix_recompute"
+      ],
+      "reference_families_per_group": 16
+    }
+  },
+  "flash_engine": {
+    "gpu_memory_utilization": 0.85,
+    "max_num_seqs": 128,
+    "max_num_batched_tokens": 16384,
+    "kv_cache_dtype": "auto",
+    "speculative": null,
+    "cfg": false
+  },
+  "container": {
+    "uri": "docker://nvcr.io/nvidia/clara/bionemo-framework:2.6.1",
+    "image": "containers/bionemo-framework-2.6.1.sif"
+  },
+  "length": 8192
+}

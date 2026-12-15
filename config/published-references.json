@@ -1,0 +1,14 @@
+{
+  "official_7b_forward_test": {
+    "source": "https://github.com/ArcInstitute/evo2/blob/main/evo2/test/test_evo2.py",
+    "installed_evo2_version": "0.5.5",
+    "test_file_sha256": "9963824a72998ab606e32bf6ca2df933e1abeef86efb858729414f49697a5623",
+    "prompts_file_sha256": "371015ef6e1c87bfa2cfe548e3025230f0fdd1a2b63af8a7e110b84341e0493c",
+    "prompt_count": 4,
+    "expected_mean_cross_entropy_loss": 0.3476563,
+    "official_loss_absolute_tolerance": 0.001,
+    "official_loss_check": "absolute error strictly less than tolerance",
+    "reported_expected_mean_next_base_accuracy_percent": 86.346,
+    "note": "Upstream reports the loss check by printing a message; its CLI does not exit nonzero on a numeric mismatch. This is not a BRCA1-specific or cached-scoring test."
+  }
+}

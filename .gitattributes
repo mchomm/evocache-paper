@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.tsv text eol=lf whitespace=-blank-at-eol
+# Keep the model configuration byte-for-byte as distributed by Evo 2.
+config/evo2-7b-1m.yml whitespace=-blank-at-eol

@@ -1,0 +1,16 @@
+method,pass,status,scoring_seconds,extra_peak_allocated_gib
+aggregated_rowwise_production,1,complete,38.89073309593368,9.515017032623291
+aggregated_rowwise_production,2,complete,38.0464927139692,9.515139102935791
+aggregated_rowwise_production,3,complete,38.053089118911885,9.514894962310791
+aggregated_rowwise_retained_views,1,complete,38.064408598002046,36.52954339981079
+aggregated_rowwise_retained_views,2,complete,38.04244160908274,36.52966547012329
+aggregated_rowwise_retained_views,3,complete,38.05389131093398,36.52966547012329
+endpoint_split,1,complete,71.72049672808498,15.559235572814941
+endpoint_split,2,complete,71.51946380396839,15.559296607971191
+endpoint_split,3,complete,71.50531606492586,15.559357643127441
+modal_fft_production,1,complete,64.6667261950206,43.45411920547485
+modal_fft_production,2,oom,,
+modal_fft_production,3,oom,,
+modal_fft_retained_views,1,oom,,
+modal_fft_retained_views,2,oom,,
+modal_fft_retained_views,3,oom,,

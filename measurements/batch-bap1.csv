@@ -1,0 +1,3 @@
+gene,variants,method,batch_size,scoring_seconds,peak_allocated_gib
+BAP1,9441,fixed,4,2068.08,21.82
+BAP1,9441,fixed,8,2053.67,29.29

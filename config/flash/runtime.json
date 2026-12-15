@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "source": {"url": "https://github.com/evo-design/evo2_flash.git", "directory": "external/evo2_flash", "commit": "c71eb6f4bee7d45683c3a4b76a4eacf0dda0e189", "lock": "config/flash/source.lock.json"},
+  "container": {
+    "tag": "docker://vllm/vllm-openai:v0.26.0-cu129",
+    "uri": "docker://vllm/vllm-openai@sha256:3c5c53248febaa72823a4b7e51aafa1cd2b65d860392e3930414da4d3864f541",
+    "image": "containers/vllm-0.26.0-cu129.sif",
+    "platform": "linux/amd64"
+  },
+  "versions": {"vllm": "0.26.0", "torch_major_minor": "2.11", "python_major_minor": "3.12", "cuda": "12.9", "torchcodec": "0.16.0+cu129"},
+  "package_index": "https://download.pytorch.org/whl/cu129",
+  "extra_packages": "envs/evo2-flash-extra",
+  "conversion_cache": "cache/evo2_flash/checkpoints",
+  "notes": "Pinned upstream converter/model code. BF16 mode changes only use_fp8_input_projections in a copied source YAML; native mode retains the source's selective FP8 projection configuration. Both use the existing local checkpoint, BF16 KV storage and FP32 likelihoods."
+}
