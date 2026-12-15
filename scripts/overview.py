@@ -1,4 +1,4 @@
-"""Rebuild the timing plot in the README from the matched runs."""
+"""Compare scoring time with and without prefix reuse on each backend."""
 from collections import defaultdict
 import csv
 from pathlib import Path
@@ -77,4 +77,4 @@ def cross_gene_figure(source, output):
 
 
 if __name__ == '__main__':
-    cross_gene_figure(ROOT / 'measurements/cross-gene.csv', ROOT / 'figures/timing.svg')
+    cross_gene_figure(ROOT / 'measurements/cross-gene.csv', ROOT / 'runs/figures/within-backend.svg')

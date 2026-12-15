@@ -18,59 +18,24 @@ same stretch of DNA. We call that stretch the *prefix*.
 
 ## How much time does this save?
 
-We scored **37,264 variants across nine genes**. Each gene was run three
-times on an H100, with all methods scoring the same 8,192-base windows on
-the same GPU within a run. The figure compares each implementation with
-its own baseline.
+We scored **37,264 variants across nine genes** using 8,192-base windows.
+We ran each gene three times on an H100. EvoCache-Flash was the fastest
+implementation in all 27 runs.
 
-![Median scoring times and percentage reductions for nine genes. Grid saved 24% to 50% relative to Vortex. EvoCache-Flash saved 29% to 55% relative to Evo2-Flash.](figures/timing.svg)
+![Grid was 1.10 to 1.67 times as fast as the fastest baseline across the nine genes. EvoCache-Flash was 1.35 to 2.24 times as fast.](figures/speedup.png)
 
-The difference between BRCA1 and VHL is a good example of why the workload
-matters. BRCA1 had 3,893 variants spread across 1,326 reference windows.
-For VHL, just three windows covered all 2,268 variants. Grid cut scoring
-time by about a quarter on BRCA1 and by half on VHL. We also varied the
-[mutation position](measurements/position.csv) and the
-[number of variants per reference](measurements/reuse.csv) separately.
-In general, we saw larger gains when more variants shared a longer prefix.
+*Figure 2 from the paper. For each run, we compared Grid and EvoCache-Flash
+with the fastest of Vortex, BioNeMo and Evo2-Flash. Bars show the median
+speedup across the three runs and error bars show the range.*
 
-In the paper we also compare both methods with the fastest of the three
-stock implementations in each run. Across genes, the median speedup ranged
-from **1.10× to 1.67× for Grid** and **1.35× to 2.24× for EvoCache-Flash**.
-The scores differed slightly across implementations, so we checked both
-the variant rankings and how well the scores agreed with experimental
-measurements.
+## Reproducing the results
 
-## Try it on BRCA1
-
-From the repository root, run the following with Python 3.11 or later.
-Neither command needs a GPU or the model weights.
+With Python 3.11 or later, you can calculate the speedups and compare the
+variant scores with the experimental data directly from the saved runs.
 
 ```bash
-python3 scripts/cache_preflight.py brca1 --uncapped
 python3 scripts/results.py
 ```
 
-The first command shows where Grid would save checkpoints. Each BRCA1
-variant shares its first 4,096 bases with the reference. Across 3,893
-variants, that saves 15,945,728 input tokens, or 37.3% of the work measured
-in tokens. The time saved is smaller because saving and restoring a
-checkpoint also takes time.
-
-The second command calculates the speedups above and compares the
-variant scores with the assays. The [reproduction guide](REPRODUCTION.md)
-walks through running the model, changing the cache settings and redrawing
-the figures.
-
-## Implementation
-
-* [Grid and Prefix Tree](scripts/prefix_planner.py) choose prefixes at
-  regular intervals or by looking for shared branches in the sequences.
-* [Calibrated](scripts/prefix_schedule.py) uses timings from the GPU to
-  estimate which groups are worth caching.
-* [EvoCache-Flash](scripts/flash_prefix_scoring.py) uses the prefix cache
-  in vLLM and combines the saved scores with those for the rest of the sequence.
-
-The [measurements](measurements/README.md) include the individual runs,
-per-variant scores and results for longer BRCA1 windows. See
-[third-party notices](THIRD_PARTY_NOTICES.md) for the original assays,
-reference sequences and software.
+The [reproduction guide](REPRODUCTION.md) covers model setup and plotting.
+Individual runs and variant scores are in [measurements/](measurements/README.md).
