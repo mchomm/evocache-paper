@@ -1,6 +1,6 @@
 # EvoCache
 
-Code and data for *EvoCache: Prefix Reuse for Genomic Variant Scoring*.
+Code and data for *EvoCache: Prefix Reuse for Genomic Variant Scoring*. 
 
 We looked at how much faster we could score genomic variants with
 [Evo 2](https://github.com/ArcInstitute/evo2) by reusing the computation
