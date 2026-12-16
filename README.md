@@ -9,7 +9,7 @@ prefix caching in [Vortex](https://github.com/Zymrael/vortex) and
 [Evo2-Flash](https://github.com/evo-design/evo2_flash), and included
 NVIDIA BioNeMo as a third baseline.
 
-For a given variant, we score two sequences that may differ by only one
+For a given nucleotide variant, we score two sequences that may differ by only one
 base. If that base is near the end of the sequence, most of the work we do
 to score the reference gets repeated for the variant. Since Evo 2 reads
 from left to right, we can save the model state and scores partway through
